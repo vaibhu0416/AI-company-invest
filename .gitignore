@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Old files
+app old.py
+predictor old.py
+
+# TataMotors - not used in final project
+dataset/TataMotors.csv
+dataset/TataMotors_Features.csv
