@@ -79,7 +79,6 @@ expected_return = st.sidebar.slider(
 )
 recommend_button = st.sidebar.button("🚀 Recommend Companies")
 if st.button("🔍 Generate Recommendation"):
-
     if investment_amount <= 0:
         st.error("Please enter a valid investment amount.")
 
@@ -113,8 +112,6 @@ if st.button("🔍 Generate Recommendation"):
                 recommendation_df,
                 use_container_width=True
             )
-
-# Select the best company
 best_company = recommendation_df.iloc[0]
 st.markdown("---")
 st.subheader("🏆 Best Investment Recommendation")
