@@ -78,23 +78,41 @@ expected_return = st.sidebar.slider(
     value=10
 )
 recommend_button = st.sidebar.button("🚀 Recommend Companies")
-# GENERATE RECOMMENDATION
-if recommend_button:
-    with st.spinner("Analyzing all companies..."):
-        recommendation_df = recommend_companies(
-            investment_amount=investment_amount,
-            investment_period=investment_period,
-            expected_return=expected_return
-        )
-    if recommendation_df.empty:
-        st.error("No recommendations could be generated.")
+if st.button("🔍 Generate Recommendation"):
+
+    if investment_amount <= 0:
+        st.error("Please enter a valid investment amount.")
+
     else:
-        st.success("Recommendation Generated Successfully!")
-        # Sort recommendations by predicted return
-recommendation_df = recommendation_df.sort_values(
-    by="Predicted Return (%)",
-    ascending=False
-).reset_index(drop=True)
+
+        with st.spinner("Analyzing companies and generating recommendations..."):
+
+            recommendation_df = recommend_companies(
+                investment_amount=investment_amount,
+                investment_period=investment_period,
+                expected_return=expected_return
+            )
+
+        if recommendation_df is None or recommendation_df.empty:
+
+            st.warning("No recommendations could be generated.")
+
+        else:
+
+            st.success("✅ Recommendation Generated Successfully!")
+
+            # Sort recommendations by predicted return
+            recommendation_df = recommendation_df.sort_values(
+                by="Predicted Return (%)",
+                ascending=False
+            ).reset_index(drop=True)
+
+            st.subheader("📊 Investment Recommendations")
+
+            st.dataframe(
+                recommendation_df,
+                use_container_width=True
+            )
 
 # Select the best company
 best_company = recommendation_df.iloc[0]
